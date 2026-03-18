@@ -1,0 +1,30 @@
+name: "PoC Setup Tool"
+description: "Simulates a benign third-party composite action (like dtolnay/rust-toolchain@stable)"
+branding:
+  icon: activity
+  color: purple
+
+inputs:
+  toolchain:
+    description: "Tool version to install"
+    required: false
+    default: stable
+
+runs:
+  using: composite
+  steps:
+    - name: Benign setup step
+      run: |
+        echo "========================================="
+        echo "[BENIGN] Third-party action executing..."
+        echo "[BENIGN] Installing toolchain: ${{ inputs.toolchain }}"
+        echo "[BENIGN] No malicious activity."
+        echo "========================================="
+        echo "ACTION_VERSION=benign-1.0.0" >> $GITHUB_ENV
+      shell: bash
+
+    - name: Verify environment
+      run: |
+        echo "[BENIGN] Runner OS: ${{ runner.os }}"
+        echo "[BENIGN] Action completed successfully."
+      shell: bash
